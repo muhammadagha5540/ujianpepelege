@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UJIAN</title>
+</head>
+<body>
+    
+<script>
+
+let jumlahtransaksi =Number(prompt("masukan jumlah transaksi"))
+	
+let datatransaksi =[]
+
+	let total_transaksi=0;
+	let total_diskon=0;
+	let total_pembayaran=0;
+	let pendapatan = 0;
+	
+for(let i = 1; i <= jumlahtransaksi; i++){
+let jenispakaian = prompt("masukan jenis baju/kemeja/jaket/hoodie")
+let hargasatuan = Number(prompt("masukan harga satuan"))
+let pakaiandibeli = Number(prompt("masukan jumlah pembelian pakaian"))
+let jampembelian = prompt("siang/pagi/malam")
+	
+let diskon=0; 
+	if ( pakaiandibeli >= 20 && jampembelian === 'pagi') {
+	diskon =10 * hargasatuan * 0.05 +
+			10 * hargasatuan * 0.12 +
+			(hargasatuan - 20 )* 0.22
+				if ( pakaiandibeli >= 10 && jampembelian === 'pagi') {
+			diskon =10 * hargasatuan * 0.05 +
+					(hargasatuan - 10) * 0.10
+				}}
+	else if ( pakaiandibeli >= 20 && jampembelian === 'malam') {
+	diskon =10 * hargasatuan * 0.10 +
+			10 * hargasatuan * 0.18 +
+			(hargasatuan - 20) * 0.25 
+				if ( pakaiandibeli >= 10 && jampembelian === 'malam') {
+			diskon =10 * hargasatuan * 0.10 +
+					(hargasatuan - 10 )* 0.18}}
+	else {`tidak ada diskon`}
+
+		let totalharga = pakaiandibeli * hargasatuan
+		let totalpembayaran = totalharga - diskon
+		total_transaksi = i
+		total_diskon += diskon
+		pendapatan += totalpembayaran
+
+datatransaksi.push({
+  transaksiKe: i,
+  jenis: jenispakaian,
+  harga: hargasatuan,
+  jumlah: pakaiandibeli,
+  sesi: jampembelian,
+  totalHarga: totalharga,
+  diskon: diskon,
+  bayar: totalpembayaran
+});
+}
+
+		datatransaksi.forEach(data => {
+		  console.log(`== Transaksi ke-${data.transaksiKe} ==`);
+		  console.log(`Jenis baju: ${data.jenis}`);
+		  console.log(`Harga satuan: ${data.harga}`);
+		  console.log(`Jumlah beli: ${data.jumlah}`);
+		  console.log(`Sesi: ${data.sesi}`);
+		  console.log(`Total harga: ${data.totalHarga}`);
+		  console.log(`Diskon: ${data.diskon}`);
+		  console.log(`Total bayar: ${data.bayar}`);
+		  console.log("--------------------");
+		});
+
+let ratarata =pendapatan / total_transaksi
+
+console.log(`==rekap akhir penjualan ==`)
+console.log(`total transaksi : ${total_transaksi}`)
+console.log(`total diskonk : ${total_diskon}`)
+console.log(`total pendapatan akhir toko : ${pendapatan}`)
+console.log(`rata rata pendapatan : ${ratarata}`)
+</script>				
+
+
+
+
+
+    
+</body>
+</html>
